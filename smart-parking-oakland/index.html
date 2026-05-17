@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Oakland Mall</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>Smart Parking <span>Oakland Mall</span></h1>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#reserva">Reservar</a></li>
+      <li><a href="#pago">Pago</a></li>
+      <li><a href="#confirmacion">Confirmación</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <h2>Reserva tu parqueo exclusivo</h2>
+  <p>Consulta disponibilidad, elige nivel, selecciona tu parqueo y paga Q35.00.</p>
+  <button onclick="mostrarReserva()">Reservar Ahora</button>
+</section>
+
+<main id="reserva" class="contenedor oculto">
+
+  <section class="card">
+    <h2>Selecciona un nivel</h2>
+    <div class="niveles">
+      <button onclick="seleccionarNivel(1)">Nivel 1 - General</button>
+      <button onclick="seleccionarNivel(2)">Nivel 2 - General</button>
+      <button onclick="seleccionarNivel(3)">Nivel 3 - Techado</button>
+      <button onclick="seleccionarNivel(4)">Nivel 4 - Techado</button>
+      <button onclick="seleccionarNivel(5)">Nivel 5 - Premium</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Elige tu parqueo</h2>
+    <p id="nivelSeleccionado">Selecciona un nivel primero.</p>
+    <div id="parqueos" class="parqueos"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tus datos</h2>
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="text" id="dpi" placeholder="DPI">
+    <input type="email" id="correo" placeholder="Correo electrónico">
+    <input type="text" id="telefono" placeholder="Teléfono">
+    <input type="text" id="vehiculo" placeholder="Vehículo">
+    <input type="text" id="placa" placeholder="Placa">
+  </section>
+
+  <section id="pago" class="card pago">
+    <h2>Pago</h2>
+    <p>Total a pagar:</p>
+    <h3>Q35.00</h3>
+
+    <select id="metodoPago">
+      <option>Tarjeta de crédito / débito</option>
+      <option>Pago en línea</option>
+      <option>Transferencia bancaria</option>
+      <option>Click To Pay</option>
+    </select>
+
+    <button onclick="confirmarReserva()">Pagar Q35.00</button>
+  </section>
+
+  <section id="confirmacion" class="card confirmacion">
+    <h2>Confirmación</h2>
+    <div id="resultado">
+      <p>Completa la reserva para generar tu QR.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
